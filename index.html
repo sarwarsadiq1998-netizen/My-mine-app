@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Hub App</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <style>
+        :root { --bg: #0a0a0c; --card: #16161a; --accent: #7c4dff; --text: #ffffff; --secondary: #b0b0b0; }
+        body { font-family: 'Inter', sans-serif; background-color: var(--bg); color: var(--text); text-align: center; padding: 15px; margin: 0; }
+        .user-profile { background: linear-gradient(135deg, #1e1e24 0%, #16161a 100%); padding: 20px; border-radius: 20px; margin-bottom: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+        .level-tag { background: var(--accent); padding: 5px 12px; border-radius: 20px; font-size: 0.8em; margin-bottom: 10px; display: inline-block; }
+        .points { font-size: 24px; font-weight: bold; color: #00e5ff; }
+        
+        .section-title { text-align: right; font-size: 14px; color: var(--secondary); margin: 20px 5px 10px; }
+        .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        .action-card { background: var(--card); padding: 20px; border-radius: 15px; border: 1px solid #2d2d35; transition: 0.2s; }
+        .action-card:active { transform: scale(0.95); }
+        .full-width { grid-column: span 2; }
+        
+        .leaderboard { background: var(--card); border-radius: 15px; padding: 15px; margin-top: 10px; }
+        .player { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid #2d2d35; font-size: 14px; }
+        .player:last-child { border: none; }
+        
+        .locked { opacity: 0.6; filter: grayscale(1); position: relative; }
+        .locked::after { content: "🔒 ليفل 10"; position: absolute; top: 10px; left: 10px; font-size: 10px; background: #ff1744; padding: 2px 6px; border-radius: 5px; }
+        
+        button { border: none; color: white; width: 100%; border-radius: 10px; cursor: pointer; }
+    </style>
+</head>
+<body>
+
+    <div class="user-profile">
+        <span class="level-tag">المستوى 4</span>
+        <div class="points">2,450 XP</div>
+        <p style="color: var(--secondary); font-size: 12px;">تفاعل أكثر لفتح ميزات جديدة</p>
+    </div>
+
+    <div class="section-title">التفاعل الاجتماعي</div>
+    <div class="grid">
+        <div class="action-card" onclick="alert('اسأل شخصاً مجهولاً')">
+            <div style="font-size: 24px;">❓</div>
+            <div style="margin-top: 10px;">أسئلة مجهولة</div>
+        </div>
+        <div class="action-card" onclick="alert('صندوق الرسائل')">
+            <div style="font-size: 24px;">📩</div>
+            <div style="margin-top: 10px;">رسائلي</div>
+        </div>
+        <div class="action-card full-width locked" onclick="alert('تحتاج ليفل 10!')">
+            <div style="font-size: 24px;">🖼️</div>
+            <div style="margin-top: 10px;">تحدي صور "إيجاد الفرق"</div>
+        </div>
+    </div>
+
+    <div class="section-title">الأكثر تفاعلاً (TOP 3)</div>
+    <div class="leaderboard">
+        <div class="player"><span>1. سـاروار ⚡</span><span>5,000 XP</span></div>
+        <div class="player"><span>2. أحـمد</span><span>4,200 XP</span></div>
+        <div class="player"><span>3. مـحمد</span><span>3,800 XP</span></div>
+    </div>
+
+    <script>
+        let tg = window.Telegram.WebApp;
+        tg.expand();
+        tg.MainButton.setText("إغلاق التطبيق").show();
+        tg.MainButton.onClick(() => tg.close());
+    </script>
+</body>
+</html>
